@@ -211,6 +211,12 @@ CI runs ruff and pytest on Ubuntu and Windows with Python 3.11 and 3.14.
 - Terraform JSON output format (plan representation, change representation, configuration
   representation): https://developer.hashicorp.com/terraform/internals/json-format
 
+## Related projects
+
+- [iam-policy-lab](https://github.com/chasebuilds/iam-policy-lab): offline AWS IAM policy evaluator and auditor
+- [k8s-posture](https://github.com/chasebuilds/k8s-posture): offline Kubernetes manifest security auditor
+- [dockerfile-lint](https://github.com/chasebuilds/dockerfile-lint): offline Dockerfile and .dockerignore security linter
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
