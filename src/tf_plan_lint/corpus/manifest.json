@@ -1,0 +1,682 @@
+{
+  "description": "Synthetic Terraform plan JSON fixtures for tf-plan-lint. All values are invented.",
+  "cases": [
+    {
+      "id": "p01_s3_public_acl",
+      "file": "p01_s3_public_acl.json",
+      "kind": "planted",
+      "description": "Public canned ACLs inline and via aws_s3_bucket_acl, plus an AllUsers grant",
+      "expected": [
+        [
+          "TPL001",
+          "aws_s3_bucket.assets"
+        ],
+        [
+          "TPL001",
+          "aws_s3_bucket_acl.uploads"
+        ],
+        [
+          "TPL001",
+          "aws_s3_bucket_acl.media"
+        ]
+      ]
+    },
+    {
+      "id": "p02_pab_off",
+      "file": "p02_pab_off.json",
+      "kind": "planted",
+      "description": "Bucket and account public access blocks with flags turned off",
+      "expected": [
+        [
+          "TPL002",
+          "aws_s3_bucket_public_access_block.reports"
+        ],
+        [
+          "TPL002",
+          "aws_s3_account_public_access_block.this"
+        ]
+      ]
+    },
+    {
+      "id": "p03_missing_pab",
+      "file": "p03_missing_pab.json",
+      "kind": "planted",
+      "description": "Buckets with no public access block, linked by reference and by name",
+      "expected": [
+        [
+          "TPL003",
+          "aws_s3_bucket.exports"
+        ],
+        [
+          "TPL003",
+          "module.data.aws_s3_bucket.lake"
+        ]
+      ]
+    },
+    {
+      "id": "p04_public_policy",
+      "file": "p04_public_policy.json",
+      "kind": "planted",
+      "description": "Bucket policies allowing Principal \"*\" and AWS \"*\" without conditions",
+      "expected": [
+        [
+          "TPL004",
+          "aws_s3_bucket_policy.site"
+        ],
+        [
+          "TPL004",
+          "aws_s3_bucket_policy.share"
+        ]
+      ]
+    },
+    {
+      "id": "p05_no_sse",
+      "file": "p05_no_sse.json",
+      "kind": "planted",
+      "description": "Bucket with no server-side encryption configuration",
+      "expected": [
+        [
+          "TPL005",
+          "aws_s3_bucket.backups"
+        ]
+      ]
+    },
+    {
+      "id": "p06_no_logging",
+      "file": "p06_no_logging.json",
+      "kind": "planted",
+      "description": "Bucket with no access logging",
+      "expected": [
+        [
+          "TPL006",
+          "aws_s3_bucket.events"
+        ]
+      ]
+    },
+    {
+      "id": "p10_sg_sensitive",
+      "file": "p10_sg_sensitive.json",
+      "kind": "planted",
+      "description": "SSH, RDP, PostgreSQL and a port range open to the internet in all three SG styles",
+      "expected": [
+        [
+          "TPL010",
+          "aws_security_group.bastion"
+        ],
+        [
+          "TPL010",
+          "aws_security_group_rule.rdp"
+        ],
+        [
+          "TPL010",
+          "aws_vpc_security_group_ingress_rule.pg"
+        ],
+        [
+          "TPL010",
+          "aws_security_group.app_range"
+        ]
+      ]
+    },
+    {
+      "id": "p11_sg_all_open",
+      "file": "p11_sg_all_open.json",
+      "kind": "planted",
+      "description": "All protocols or the full port range open to the internet",
+      "expected": [
+        [
+          "TPL011",
+          "aws_security_group.wide"
+        ],
+        [
+          "TPL011",
+          "aws_security_group_rule.all_tcp"
+        ],
+        [
+          "TPL011",
+          "aws_vpc_security_group_ingress_rule.any"
+        ]
+      ]
+    },
+    {
+      "id": "p20_ebs",
+      "file": "p20_ebs.json",
+      "kind": "planted",
+      "description": "Unencrypted EBS volume and instance block devices",
+      "expected": [
+        [
+          "TPL020",
+          "aws_ebs_volume.data"
+        ],
+        [
+          "TPL020",
+          "aws_instance.app"
+        ],
+        [
+          "TPL020",
+          "aws_instance.worker"
+        ]
+      ]
+    },
+    {
+      "id": "p21_rds_unencrypted",
+      "file": "p21_rds_unencrypted.json",
+      "kind": "planted",
+      "description": "RDS instance and Aurora cluster without storage encryption",
+      "expected": [
+        [
+          "TPL021",
+          "aws_db_instance.orders"
+        ],
+        [
+          "TPL021",
+          "aws_rds_cluster.analytics"
+        ]
+      ]
+    },
+    {
+      "id": "p22_rds_public",
+      "file": "p22_rds_public.json",
+      "kind": "planted",
+      "description": "Publicly accessible RDS instance and cluster instance",
+      "expected": [
+        [
+          "TPL022",
+          "aws_db_instance.legacy"
+        ],
+        [
+          "TPL022",
+          "aws_rds_cluster_instance.reader"
+        ]
+      ]
+    },
+    {
+      "id": "p23_no_deletion_protection",
+      "file": "p23_no_deletion_protection.json",
+      "kind": "planted",
+      "description": "Database and cluster created without deletion protection",
+      "expected": [
+        [
+          "TPL023",
+          "aws_db_instance.staging"
+        ],
+        [
+          "TPL023",
+          "aws_rds_cluster.reporting"
+        ]
+      ]
+    },
+    {
+      "id": "p30_iam_admin",
+      "file": "p30_iam_admin.json",
+      "kind": "planted",
+      "description": "Policies granting Action \"*\" on Resource \"*\"",
+      "expected": [
+        [
+          "TPL030",
+          "aws_iam_policy.admin"
+        ],
+        [
+          "TPL030",
+          "aws_iam_role_policy.ci"
+        ]
+      ]
+    },
+    {
+      "id": "p31_passrole",
+      "file": "p31_passrole.json",
+      "kind": "planted",
+      "description": "iam:PassRole and iam:* on any resource",
+      "expected": [
+        [
+          "TPL031",
+          "aws_iam_policy.deployer"
+        ],
+        [
+          "TPL031",
+          "aws_iam_user_policy.ops"
+        ]
+      ]
+    },
+    {
+      "id": "p33_trust_any",
+      "file": "p33_trust_any.json",
+      "kind": "planted",
+      "description": "Role trust policies open to any principal",
+      "expected": [
+        [
+          "TPL033",
+          "aws_iam_role.open"
+        ],
+        [
+          "TPL033",
+          "aws_iam_role.star"
+        ]
+      ]
+    },
+    {
+      "id": "p40_kms_rotation",
+      "file": "p40_kms_rotation.json",
+      "kind": "planted",
+      "description": "Symmetric KMS keys with rotation off",
+      "expected": [
+        [
+          "TPL040",
+          "aws_kms_key.app"
+        ],
+        [
+          "TPL040",
+          "aws_kms_key.logs"
+        ]
+      ]
+    },
+    {
+      "id": "p50_cloudtrail_off",
+      "file": "p50_cloudtrail_off.json",
+      "kind": "planted",
+      "description": "Trail with enable_logging = false",
+      "expected": [
+        [
+          "TPL050",
+          "aws_cloudtrail.main"
+        ]
+      ]
+    },
+    {
+      "id": "p51_cloudtrail_weak",
+      "file": "p51_cloudtrail_weak.json",
+      "kind": "planted",
+      "description": "Single-region trail and trail without log validation",
+      "expected": [
+        [
+          "TPL051",
+          "aws_cloudtrail.regional"
+        ],
+        [
+          "TPL051",
+          "aws_cloudtrail.unsigned"
+        ]
+      ]
+    },
+    {
+      "id": "p52_lb_logs",
+      "file": "p52_lb_logs.json",
+      "kind": "planted",
+      "description": "Load balancers without access logs",
+      "expected": [
+        [
+          "TPL052",
+          "aws_lb.web"
+        ],
+        [
+          "TPL052",
+          "aws_alb.api"
+        ]
+      ]
+    },
+    {
+      "id": "p60_stateful_delete",
+      "file": "p60_stateful_delete.json",
+      "kind": "planted",
+      "description": "Deletes of a database, bucket, KMS key and cache in a module",
+      "expected": [
+        [
+          "TPL060",
+          "aws_db_instance.old"
+        ],
+        [
+          "TPL060",
+          "aws_s3_bucket.archive"
+        ],
+        [
+          "TPL060",
+          "aws_kms_key.retired"
+        ],
+        [
+          "TPL060",
+          "module.cache.aws_elasticache_replication_group.sessions"
+        ]
+      ]
+    },
+    {
+      "id": "p61_stateful_replace",
+      "file": "p61_stateful_replace.json",
+      "kind": "planted",
+      "description": "Replacements of a database, volume and table in both action orders",
+      "expected": [
+        [
+          "TPL061",
+          "aws_db_instance.main"
+        ],
+        [
+          "TPL061",
+          "aws_ebs_volume.cache"
+        ],
+        [
+          "TPL061",
+          "aws_dynamodb_table.sessions"
+        ]
+      ]
+    },
+    {
+      "id": "p62_dp_disabled",
+      "file": "p62_dp_disabled.json",
+      "kind": "planted",
+      "description": "Updates that switch deletion protection from true to false",
+      "expected": [
+        [
+          "TPL062",
+          "aws_db_instance.primary"
+        ],
+        [
+          "TPL062",
+          "aws_lb.internal"
+        ]
+      ]
+    },
+    {
+      "id": "p70_output_secret",
+      "file": "p70_output_secret.json",
+      "kind": "planted",
+      "description": "Outputs that look like credentials but are not marked sensitive",
+      "expected": [
+        [
+          "TPL070",
+          "output.admin_token"
+        ],
+        [
+          "TPL070",
+          "output.db_connection_string"
+        ]
+      ]
+    },
+    {
+      "id": "p80_drift",
+      "file": "p80_drift.json",
+      "kind": "planted",
+      "description": "Security group edited and bucket deleted outside Terraform",
+      "expected": [
+        [
+          "TPL080",
+          "aws_security_group.web"
+        ],
+        [
+          "TPL080",
+          "aws_s3_bucket.scratch"
+        ]
+      ]
+    },
+    {
+      "id": "h01_sg_https_lb",
+      "file": "h01_sg_https_lb.json",
+      "kind": "hard_negative",
+      "description": "Load balancer SG open on 80/443 to the world, egress open",
+      "expected": []
+    },
+    {
+      "id": "h02_bucket_locked",
+      "file": "h02_bucket_locked.json",
+      "kind": "hard_negative",
+      "description": "Locked-down bucket whose policy has Principal \"*\" only in a Deny",
+      "expected": []
+    },
+    {
+      "id": "h03_iam_scoped",
+      "file": "h03_iam_scoped.json",
+      "kind": "hard_negative",
+      "description": "Action \"*\" on one bucket, Deny \"*\" \"*\", PassRole on one role",
+      "expected": []
+    },
+    {
+      "id": "h04_sg_private",
+      "file": "h04_sg_private.json",
+      "kind": "hard_negative",
+      "description": "Admin and database ports open only to private ranges or SGs",
+      "expected": []
+    },
+    {
+      "id": "h05_kms_asymmetric",
+      "file": "h05_kms_asymmetric.json",
+      "kind": "hard_negative",
+      "description": "Asymmetric signing key without rotation (rotation unsupported)",
+      "expected": []
+    },
+    {
+      "id": "h06_replace_stateless",
+      "file": "h06_replace_stateless.json",
+      "kind": "hard_negative",
+      "description": "Replacing a Lambda and an instance, deleting a security group",
+      "expected": []
+    },
+    {
+      "id": "h07_rds_good",
+      "file": "h07_rds_good.json",
+      "kind": "hard_negative",
+      "description": "Encrypted, private, protected RDS instance and Aurora cluster",
+      "expected": []
+    },
+    {
+      "id": "h08_trust_scoped",
+      "file": "h08_trust_scoped.json",
+      "kind": "hard_negative",
+      "description": "Service trust, AWS \"*\" with an ExternalId condition, one account",
+      "expected": []
+    },
+    {
+      "id": "h09_outputs_marked",
+      "file": "h09_outputs_marked.json",
+      "kind": "hard_negative",
+      "description": "Secret-looking outputs that are marked sensitive",
+      "expected": []
+    },
+    {
+      "id": "h10_module_links",
+      "file": "h10_module_links.json",
+      "kind": "hard_negative",
+      "description": "Bucket in a module whose companions are linked only by reference",
+      "expected": []
+    },
+    {
+      "id": "h11_ebs_default",
+      "file": "h11_ebs_default.json",
+      "kind": "hard_negative",
+      "description": "Volume with encrypted = false while the plan enables EBS default encryption",
+      "expected": []
+    },
+    {
+      "id": "h12_account_pab",
+      "file": "h12_account_pab.json",
+      "kind": "hard_negative",
+      "description": "Bucket without its own block, covered by an account-level block",
+      "expected": []
+    },
+    {
+      "id": "h13_sg_icmp_alt_port",
+      "file": "h13_sg_icmp_alt_port.json",
+      "kind": "hard_negative",
+      "description": "ICMP and port 8443 open to the world (no sensitive ports)",
+      "expected": []
+    },
+    {
+      "id": "s01_clean_stack",
+      "file": "s01_clean_stack.json",
+      "kind": "safe",
+      "description": "Typical clean web stack",
+      "expected": []
+    },
+    {
+      "id": "s02_tag_updates",
+      "file": "s02_tag_updates.json",
+      "kind": "safe",
+      "description": "In-place tag updates on clean resources",
+      "expected": []
+    },
+    {
+      "id": "s03_empty",
+      "file": "s03_empty.json",
+      "kind": "safe",
+      "description": "Plan with no resource changes",
+      "expected": []
+    },
+    {
+      "id": "u01_unknown_values",
+      "file": "u01_unknown_values.json",
+      "kind": "unknown",
+      "description": "Values known only after apply across many rules",
+      "expected": [],
+      "expected_unknown": [
+        [
+          "TPL010",
+          "aws_security_group.dynamic"
+        ],
+        [
+          "TPL022",
+          "aws_db_instance.maybe"
+        ],
+        [
+          "TPL001",
+          "aws_s3_bucket_acl.dyn"
+        ],
+        [
+          "TPL030",
+          "aws_iam_policy.generated"
+        ],
+        [
+          "TPL031",
+          "aws_iam_policy.generated"
+        ],
+        [
+          "TPL033",
+          "aws_iam_role.fed"
+        ],
+        [
+          "TPL050",
+          "aws_cloudtrail.org"
+        ],
+        [
+          "TPL052",
+          "aws_lb.dyn"
+        ]
+      ]
+    },
+    {
+      "id": "u02_no_configuration",
+      "file": "u02_no_configuration.json",
+      "kind": "unknown",
+      "description": "Plan without a configuration block: bucket links cannot be resolved",
+      "expected": [],
+      "expected_unknown": [
+        [
+          "TPL001",
+          "aws_s3_bucket.noconf"
+        ],
+        [
+          "TPL003",
+          "aws_s3_bucket.noconf"
+        ],
+        [
+          "TPL004",
+          "aws_s3_bucket.noconf"
+        ],
+        [
+          "TPL005",
+          "aws_s3_bucket.noconf"
+        ],
+        [
+          "TPL006",
+          "aws_s3_bucket.noconf"
+        ]
+      ]
+    },
+    {
+      "id": "u03_sensitive_attribute",
+      "file": "u03_sensitive_attribute.json",
+      "kind": "unknown",
+      "description": "A checked attribute marked sensitive is reported, not inspected",
+      "expected": [],
+      "expected_unknown": [
+        [
+          "TPL022",
+          "aws_db_instance.secretive"
+        ]
+      ]
+    },
+    {
+      "id": "k01_prefix_list",
+      "file": "k01_prefix_list.json",
+      "kind": "known_limit",
+      "description": "SSH open through a managed prefix list that contains 0.0.0.0/0",
+      "expected": [
+        [
+          "TPL010",
+          "aws_security_group.vendor"
+        ]
+      ],
+      "tool_expected": []
+    },
+    {
+      "id": "k02_policy_from_data_source",
+      "file": "k02_policy_from_data_source.json",
+      "kind": "known_limit",
+      "description": "Public bucket policy built by a data source, unknown at plan",
+      "expected": [
+        [
+          "TPL004",
+          "aws_s3_bucket_policy.generated"
+        ]
+      ],
+      "tool_expected": []
+    },
+    {
+      "id": "k03_ebs_default_outside",
+      "file": "k03_ebs_default_outside.json",
+      "kind": "known_limit",
+      "description": "EBS default encryption enabled outside this plan",
+      "expected": [],
+      "tool_expected": [
+        [
+          "TPL020",
+          "aws_ebs_volume.legacy"
+        ]
+      ]
+    },
+    {
+      "id": "k04_ineffective_condition",
+      "file": "k04_ineffective_condition.json",
+      "kind": "known_limit",
+      "description": "Principal \"*\" with a Condition that does not limit who",
+      "expected": [
+        [
+          "TPL004",
+          "aws_s3_bucket_policy.tls"
+        ]
+      ],
+      "tool_expected": []
+    },
+    {
+      "id": "k05_notaction",
+      "file": "k05_notaction.json",
+      "kind": "known_limit",
+      "description": "Allow NotAction \"iam:*\" on \"*\" (near-admin)",
+      "expected": [
+        [
+          "TPL030",
+          "aws_iam_policy.notaction"
+        ]
+      ],
+      "tool_expected": []
+    },
+    {
+      "id": "k06_output_name_heuristic",
+      "file": "k06_output_name_heuristic.json",
+      "kind": "known_limit",
+      "description": "Output named like a token that only holds a key ARN",
+      "expected": [],
+      "tool_expected": [
+        [
+          "TPL070",
+          "output.token_signing_key_arn"
+        ]
+      ]
+    }
+  ]
+}

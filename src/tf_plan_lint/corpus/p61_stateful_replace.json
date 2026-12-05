@@ -1,0 +1,324 @@
+{
+  "format_version": "1.0",
+  "terraform_version": "1.9.8",
+  "variables": {
+    "region": {
+      "value": "us-east-1"
+    }
+  },
+  "planned_values": {
+    "root_module": {}
+  },
+  "resource_changes": [
+    {
+      "address": "aws_db_instance.main",
+      "mode": "managed",
+      "type": "aws_db_instance",
+      "name": "main",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "delete",
+          "create"
+        ],
+        "before": {
+          "identifier": "main-v1",
+          "engine": "postgres",
+          "engine_version": "16.3",
+          "instance_class": "db.t4g.micro",
+          "allocated_storage": 20,
+          "storage_encrypted": true,
+          "publicly_accessible": false,
+          "deletion_protection": true,
+          "username": "app_admin",
+          "password": "placeholder-not-a-secret",
+          "backup_retention_period": 7,
+          "skip_final_snapshot": false
+        },
+        "after": {
+          "identifier": "main-v2",
+          "engine": "postgres",
+          "engine_version": "16.3",
+          "instance_class": "db.t4g.micro",
+          "allocated_storage": 20,
+          "storage_encrypted": true,
+          "publicly_accessible": false,
+          "deletion_protection": true,
+          "username": "app_admin",
+          "password": "placeholder-not-a-secret",
+          "backup_retention_period": 7,
+          "skip_final_snapshot": false
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "endpoint": true
+        },
+        "before_sensitive": {
+          "password": true
+        },
+        "after_sensitive": {
+          "password": true
+        },
+        "replace_paths": [
+          [
+            "identifier"
+          ]
+        ]
+      }
+    },
+    {
+      "address": "aws_ebs_volume.cache",
+      "mode": "managed",
+      "type": "aws_ebs_volume",
+      "name": "cache",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create",
+          "delete"
+        ],
+        "before": {
+          "availability_zone": "us-east-1a",
+          "size": 50,
+          "encrypted": true
+        },
+        "after": {
+          "availability_zone": "us-east-1b",
+          "size": 50,
+          "encrypted": true
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true
+        },
+        "before_sensitive": {},
+        "after_sensitive": {},
+        "replace_paths": [
+          [
+            "availability_zone"
+          ]
+        ]
+      }
+    },
+    {
+      "address": "aws_dynamodb_table.sessions",
+      "mode": "managed",
+      "type": "aws_dynamodb_table",
+      "name": "sessions",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "delete",
+          "create"
+        ],
+        "before": {
+          "name": "sessions",
+          "hash_key": "id",
+          "billing_mode": "PAY_PER_REQUEST",
+          "deletion_protection_enabled": false
+        },
+        "after": {
+          "name": "sessions",
+          "hash_key": "session_id",
+          "billing_mode": "PAY_PER_REQUEST",
+          "deletion_protection_enabled": false
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true
+        },
+        "before_sensitive": {},
+        "after_sensitive": {},
+        "replace_paths": [
+          [
+            "hash_key"
+          ]
+        ]
+      }
+    }
+  ],
+  "output_changes": {},
+  "prior_state": {
+    "format_version": "1.0",
+    "terraform_version": "1.9.8",
+    "values": {
+      "root_module": {
+        "resources": [
+          {
+            "address": "aws_db_instance.main",
+            "mode": "managed",
+            "type": "aws_db_instance",
+            "name": "main",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "identifier": "main-v1",
+              "engine": "postgres",
+              "engine_version": "16.3",
+              "instance_class": "db.t4g.micro",
+              "allocated_storage": 20,
+              "storage_encrypted": true,
+              "publicly_accessible": false,
+              "deletion_protection": true,
+              "username": "app_admin",
+              "password": "placeholder-not-a-secret",
+              "backup_retention_period": 7,
+              "skip_final_snapshot": false
+            },
+            "sensitive_values": {
+              "password": true
+            }
+          },
+          {
+            "address": "aws_ebs_volume.cache",
+            "mode": "managed",
+            "type": "aws_ebs_volume",
+            "name": "cache",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "availability_zone": "us-east-1a",
+              "size": 50,
+              "encrypted": true
+            },
+            "sensitive_values": {}
+          },
+          {
+            "address": "aws_dynamodb_table.sessions",
+            "mode": "managed",
+            "type": "aws_dynamodb_table",
+            "name": "sessions",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "name": "sessions",
+              "hash_key": "id",
+              "billing_mode": "PAY_PER_REQUEST",
+              "deletion_protection_enabled": false
+            },
+            "sensitive_values": {}
+          }
+        ],
+        "child_modules": []
+      }
+    }
+  },
+  "applyable": true,
+  "complete": true,
+  "errored": false,
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "expressions": {
+          "region": {
+            "references": [
+              "var.region"
+            ]
+          }
+        }
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_db_instance.main",
+          "mode": "managed",
+          "type": "aws_db_instance",
+          "name": "main",
+          "provider_config_key": "aws",
+          "expressions": {
+            "allocated_storage": {
+              "constant_value": 20
+            },
+            "backup_retention_period": {
+              "constant_value": 7
+            },
+            "deletion_protection": {
+              "constant_value": true
+            },
+            "endpoint": {
+              "references": [
+                "var.endpoint"
+              ]
+            },
+            "engine": {
+              "constant_value": "postgres"
+            },
+            "engine_version": {
+              "constant_value": "16.3"
+            },
+            "identifier": {
+              "constant_value": "main-v2"
+            },
+            "instance_class": {
+              "constant_value": "db.t4g.micro"
+            },
+            "password": {
+              "references": [
+                "var.password"
+              ]
+            },
+            "publicly_accessible": {
+              "constant_value": false
+            },
+            "skip_final_snapshot": {
+              "constant_value": false
+            },
+            "storage_encrypted": {
+              "constant_value": true
+            },
+            "username": {
+              "constant_value": "app_admin"
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_ebs_volume.cache",
+          "mode": "managed",
+          "type": "aws_ebs_volume",
+          "name": "cache",
+          "provider_config_key": "aws",
+          "expressions": {
+            "availability_zone": {
+              "constant_value": "us-east-1b"
+            },
+            "encrypted": {
+              "constant_value": true
+            },
+            "size": {
+              "constant_value": 50
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_dynamodb_table.sessions",
+          "mode": "managed",
+          "type": "aws_dynamodb_table",
+          "name": "sessions",
+          "provider_config_key": "aws",
+          "expressions": {
+            "billing_mode": {
+              "constant_value": "PAY_PER_REQUEST"
+            },
+            "deletion_protection_enabled": {
+              "constant_value": false
+            },
+            "hash_key": {
+              "constant_value": "session_id"
+            },
+            "name": {
+              "constant_value": "sessions"
+            }
+          },
+          "schema_version": 0
+        }
+      ],
+      "module_calls": {}
+    }
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "format_version": "1.0",
+  "terraform_version": "1.9.8",
+  "variables": {
+    "region": {
+      "value": "us-east-1"
+    }
+  },
+  "planned_values": {
+    "root_module": {}
+  },
+  "resource_changes": [
+    {
+      "address": "aws_lambda_function.api",
+      "mode": "managed",
+      "type": "aws_lambda_function",
+      "name": "api",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "delete",
+          "create"
+        ],
+        "before": {
+          "function_name": "api",
+          "runtime": "python3.12"
+        },
+        "after": {
+          "function_name": "api-v2",
+          "runtime": "python3.12",
+          "handler": "app.handler"
+        },
+        "after_unknown": {
+          "arn": true
+        },
+        "before_sensitive": {},
+        "after_sensitive": {},
+        "replace_paths": [
+          [
+            "function_name"
+          ]
+        ]
+      }
+    },
+    {
+      "address": "aws_instance.web",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "web",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create",
+          "delete"
+        ],
+        "before": {
+          "ami": "ami-0123456789abcdef0"
+        },
+        "after": {
+          "ami": "ami-0fedcba9876543210",
+          "instance_type": "t3.small",
+          "root_block_device": [
+            {
+              "encrypted": true,
+              "volume_size": 20
+            }
+          ],
+          "ebs_block_device": []
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true
+        },
+        "before_sensitive": {},
+        "after_sensitive": {},
+        "replace_paths": [
+          [
+            "ami"
+          ]
+        ]
+      }
+    },
+    {
+      "address": "aws_security_group.old",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "old",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "delete"
+        ],
+        "before": {
+          "name": "old"
+        },
+        "after": null,
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": false
+      }
+    }
+  ],
+  "output_changes": {},
+  "prior_state": {
+    "format_version": "1.0",
+    "terraform_version": "1.9.8",
+    "values": {
+      "root_module": {
+        "resources": [
+          {
+            "address": "aws_lambda_function.api",
+            "mode": "managed",
+            "type": "aws_lambda_function",
+            "name": "api",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "function_name": "api",
+              "runtime": "python3.12"
+            },
+            "sensitive_values": {}
+          },
+          {
+            "address": "aws_instance.web",
+            "mode": "managed",
+            "type": "aws_instance",
+            "name": "web",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "ami": "ami-0123456789abcdef0"
+            },
+            "sensitive_values": {}
+          },
+          {
+            "address": "aws_security_group.old",
+            "mode": "managed",
+            "type": "aws_security_group",
+            "name": "old",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "name": "old"
+            },
+            "sensitive_values": {}
+          }
+        ],
+        "child_modules": []
+      }
+    }
+  },
+  "applyable": true,
+  "complete": true,
+  "errored": false,
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "expressions": {
+          "region": {
+            "references": [
+              "var.region"
+            ]
+          }
+        }
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_lambda_function.api",
+          "mode": "managed",
+          "type": "aws_lambda_function",
+          "name": "api",
+          "provider_config_key": "aws",
+          "expressions": {
+            "function_name": {
+              "constant_value": "api-v2"
+            },
+            "handler": {
+              "constant_value": "app.handler"
+            },
+            "runtime": {
+              "constant_value": "python3.12"
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_instance.web",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "web",
+          "provider_config_key": "aws",
+          "expressions": {
+            "ami": {
+              "constant_value": "ami-0fedcba9876543210"
+            },
+            "ebs_block_device": {
+              "constant_value": []
+            },
+            "instance_type": {
+              "constant_value": "t3.small"
+            },
+            "root_block_device": {
+              "constant_value": [
+                {
+                  "encrypted": true,
+                  "volume_size": 20
+                }
+              ]
+            }
+          },
+          "schema_version": 0
+        }
+      ],
+      "module_calls": {}
+    }
+  }
+}

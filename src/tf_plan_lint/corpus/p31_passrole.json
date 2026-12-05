@@ -1,0 +1,130 @@
+{
+  "format_version": "1.0",
+  "terraform_version": "1.9.8",
+  "variables": {
+    "region": {
+      "value": "us-east-1"
+    }
+  },
+  "planned_values": {
+    "root_module": {}
+  },
+  "resource_changes": [
+    {
+      "address": "aws_iam_policy.deployer",
+      "mode": "managed",
+      "type": "aws_iam_policy",
+      "name": "deployer",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "deployer",
+          "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":[\"iam:PassRole\",\"ecs:RunTask\"],\"Resource\":\"*\"}]}"
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_iam_user_policy.ops",
+      "mode": "managed",
+      "type": "aws_iam_user_policy",
+      "name": "ops",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "ops",
+          "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":\"iam:*\",\"Resource\":\"*\"}]}",
+          "user": "ops-user"
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    }
+  ],
+  "output_changes": {},
+  "prior_state": {
+    "format_version": "1.0",
+    "terraform_version": "1.9.8",
+    "values": {
+      "root_module": {
+        "resources": [],
+        "child_modules": []
+      }
+    }
+  },
+  "applyable": true,
+  "complete": true,
+  "errored": false,
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "expressions": {
+          "region": {
+            "references": [
+              "var.region"
+            ]
+          }
+        }
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_iam_policy.deployer",
+          "mode": "managed",
+          "type": "aws_iam_policy",
+          "name": "deployer",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "deployer"
+            },
+            "policy": {
+              "constant_value": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":[\"iam:PassRole\",\"ecs:RunTask\"],\"Resource\":\"*\"}]}"
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_iam_user_policy.ops",
+          "mode": "managed",
+          "type": "aws_iam_user_policy",
+          "name": "ops",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "ops"
+            },
+            "policy": {
+              "constant_value": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":\"iam:*\",\"Resource\":\"*\"}]}"
+            },
+            "user": {
+              "constant_value": "ops-user"
+            }
+          },
+          "schema_version": 0
+        }
+      ],
+      "module_calls": {}
+    }
+  }
+}

@@ -1,0 +1,308 @@
+{
+  "format_version": "1.0",
+  "terraform_version": "1.9.8",
+  "variables": {
+    "region": {
+      "value": "us-east-1"
+    }
+  },
+  "planned_values": {
+    "root_module": {}
+  },
+  "resource_changes": [
+    {
+      "address": "aws_s3_bucket.generated",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "generated",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bucket": "acme-generated-123456789012",
+          "force_destroy": false,
+          "tags": {
+            "team": "platform"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "acl": true,
+          "grant": true,
+          "logging": true,
+          "server_side_encryption_configuration": true,
+          "policy": true,
+          "versioning": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_s3_bucket_public_access_block.generated",
+      "mode": "managed",
+      "type": "aws_s3_bucket_public_access_block",
+      "name": "generated",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bucket": null,
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        },
+        "after_unknown": {
+          "id": true,
+          "bucket": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_s3_bucket_server_side_encryption_configuration.generated",
+      "mode": "managed",
+      "type": "aws_s3_bucket_server_side_encryption_configuration",
+      "name": "generated",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bucket": null,
+          "rule": [
+            {
+              "apply_server_side_encryption_by_default": [
+                {
+                  "sse_algorithm": "aws:kms",
+                  "kms_master_key_id": null
+                }
+              ],
+              "bucket_key_enabled": true
+            }
+          ],
+          "expected_bucket_owner": null
+        },
+        "after_unknown": {
+          "id": true,
+          "bucket": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_s3_bucket_logging.generated",
+      "mode": "managed",
+      "type": "aws_s3_bucket_logging",
+      "name": "generated",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bucket": null,
+          "target_bucket": "acme-access-logs-123456789012",
+          "target_prefix": "generated/"
+        },
+        "after_unknown": {
+          "id": true,
+          "bucket": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_s3_bucket_policy.generated",
+      "mode": "managed",
+      "type": "aws_s3_bucket_policy",
+      "name": "generated",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bucket": null,
+          "policy": null
+        },
+        "after_unknown": {
+          "id": true,
+          "bucket": true,
+          "policy": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    }
+  ],
+  "output_changes": {},
+  "prior_state": {
+    "format_version": "1.0",
+    "terraform_version": "1.9.8",
+    "values": {
+      "root_module": {
+        "resources": [],
+        "child_modules": []
+      }
+    }
+  },
+  "applyable": true,
+  "complete": true,
+  "errored": false,
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "expressions": {
+          "region": {
+            "references": [
+              "var.region"
+            ]
+          }
+        }
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_s3_bucket.generated",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "generated",
+          "provider_config_key": "aws",
+          "expressions": {
+            "bucket": {
+              "constant_value": "acme-generated-123456789012"
+            },
+            "force_destroy": {
+              "constant_value": false
+            },
+            "tags": {
+              "constant_value": {
+                "team": "platform"
+              }
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_s3_bucket_public_access_block.generated",
+          "mode": "managed",
+          "type": "aws_s3_bucket_public_access_block",
+          "name": "generated",
+          "provider_config_key": "aws",
+          "expressions": {
+            "block_public_acls": {
+              "constant_value": true
+            },
+            "block_public_policy": {
+              "constant_value": true
+            },
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.generated.id",
+                "aws_s3_bucket.generated"
+              ]
+            },
+            "ignore_public_acls": {
+              "constant_value": true
+            },
+            "restrict_public_buckets": {
+              "constant_value": true
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_s3_bucket_server_side_encryption_configuration.generated",
+          "mode": "managed",
+          "type": "aws_s3_bucket_server_side_encryption_configuration",
+          "name": "generated",
+          "provider_config_key": "aws",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.generated.id",
+                "aws_s3_bucket.generated"
+              ]
+            },
+            "rule": {
+              "constant_value": [
+                {
+                  "apply_server_side_encryption_by_default": [
+                    {
+                      "sse_algorithm": "aws:kms",
+                      "kms_master_key_id": null
+                    }
+                  ],
+                  "bucket_key_enabled": true
+                }
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_s3_bucket_logging.generated",
+          "mode": "managed",
+          "type": "aws_s3_bucket_logging",
+          "name": "generated",
+          "provider_config_key": "aws",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.generated.id",
+                "aws_s3_bucket.generated"
+              ]
+            },
+            "target_bucket": {
+              "constant_value": "acme-access-logs-123456789012"
+            },
+            "target_prefix": {
+              "constant_value": "generated/"
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_s3_bucket_policy.generated",
+          "mode": "managed",
+          "type": "aws_s3_bucket_policy",
+          "name": "generated",
+          "provider_config_key": "aws",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.generated.id"
+              ]
+            },
+            "policy": {
+              "references": [
+                "data.aws_iam_policy_document.public.json"
+              ]
+            }
+          },
+          "schema_version": 0
+        }
+      ],
+      "module_calls": {}
+    }
+  }
+}

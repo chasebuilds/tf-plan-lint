@@ -1,0 +1,182 @@
+{
+  "format_version": "1.0",
+  "terraform_version": "1.9.8",
+  "variables": {
+    "region": {
+      "value": "us-east-1"
+    }
+  },
+  "planned_values": {
+    "root_module": {}
+  },
+  "resource_changes": [
+    {
+      "address": "aws_lb.web",
+      "mode": "managed",
+      "type": "aws_lb",
+      "name": "web",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "web",
+          "internal": false,
+          "load_balancer_type": "application",
+          "access_logs": [],
+          "enable_deletion_protection": true,
+          "drop_invalid_header_fields": true
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "dns_name": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_alb.api",
+      "mode": "managed",
+      "type": "aws_alb",
+      "name": "api",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "api",
+          "internal": false,
+          "load_balancer_type": "application",
+          "access_logs": [
+            {
+              "bucket": "acme-lb-logs-123456789012",
+              "enabled": false,
+              "prefix": "api"
+            }
+          ],
+          "enable_deletion_protection": true,
+          "drop_invalid_header_fields": true
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "dns_name": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    }
+  ],
+  "output_changes": {},
+  "prior_state": {
+    "format_version": "1.0",
+    "terraform_version": "1.9.8",
+    "values": {
+      "root_module": {
+        "resources": [],
+        "child_modules": []
+      }
+    }
+  },
+  "applyable": true,
+  "complete": true,
+  "errored": false,
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "expressions": {
+          "region": {
+            "references": [
+              "var.region"
+            ]
+          }
+        }
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_lb.web",
+          "mode": "managed",
+          "type": "aws_lb",
+          "name": "web",
+          "provider_config_key": "aws",
+          "expressions": {
+            "access_logs": {
+              "constant_value": []
+            },
+            "dns_name": {
+              "references": [
+                "var.dns_name"
+              ]
+            },
+            "drop_invalid_header_fields": {
+              "constant_value": true
+            },
+            "enable_deletion_protection": {
+              "constant_value": true
+            },
+            "internal": {
+              "constant_value": false
+            },
+            "load_balancer_type": {
+              "constant_value": "application"
+            },
+            "name": {
+              "constant_value": "web"
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_alb.api",
+          "mode": "managed",
+          "type": "aws_alb",
+          "name": "api",
+          "provider_config_key": "aws",
+          "expressions": {
+            "access_logs": {
+              "constant_value": [
+                {
+                  "bucket": "acme-lb-logs-123456789012",
+                  "enabled": false,
+                  "prefix": "api"
+                }
+              ]
+            },
+            "dns_name": {
+              "references": [
+                "var.dns_name"
+              ]
+            },
+            "drop_invalid_header_fields": {
+              "constant_value": true
+            },
+            "enable_deletion_protection": {
+              "constant_value": true
+            },
+            "internal": {
+              "constant_value": false
+            },
+            "load_balancer_type": {
+              "constant_value": "application"
+            },
+            "name": {
+              "constant_value": "api"
+            }
+          },
+          "schema_version": 0
+        }
+      ],
+      "module_calls": {}
+    }
+  }
+}

@@ -1,0 +1,380 @@
+{
+  "format_version": "1.0",
+  "terraform_version": "1.9.8",
+  "variables": {
+    "region": {
+      "value": "us-east-1"
+    }
+  },
+  "planned_values": {
+    "root_module": {}
+  },
+  "resource_changes": [
+    {
+      "address": "aws_s3_bucket.exports",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "exports",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bucket": "acme-exports-123456789012",
+          "force_destroy": false,
+          "tags": {
+            "team": "platform"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "acl": true,
+          "grant": true,
+          "logging": true,
+          "server_side_encryption_configuration": true,
+          "policy": true,
+          "versioning": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_s3_bucket_server_side_encryption_configuration.exports",
+      "mode": "managed",
+      "type": "aws_s3_bucket_server_side_encryption_configuration",
+      "name": "exports",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bucket": null,
+          "rule": [
+            {
+              "apply_server_side_encryption_by_default": [
+                {
+                  "sse_algorithm": "aws:kms",
+                  "kms_master_key_id": null
+                }
+              ],
+              "bucket_key_enabled": true
+            }
+          ],
+          "expected_bucket_owner": null
+        },
+        "after_unknown": {
+          "id": true,
+          "bucket": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_s3_bucket_logging.exports",
+      "mode": "managed",
+      "type": "aws_s3_bucket_logging",
+      "name": "exports",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bucket": null,
+          "target_bucket": "acme-access-logs-123456789012",
+          "target_prefix": "exports/"
+        },
+        "after_unknown": {
+          "id": true,
+          "bucket": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.data.aws_s3_bucket.lake",
+      "module_address": "module.data",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "lake",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bucket": "acme-lake-123456789012",
+          "force_destroy": false,
+          "tags": {
+            "team": "platform"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "acl": true,
+          "grant": true,
+          "logging": true,
+          "server_side_encryption_configuration": true,
+          "policy": true,
+          "versioning": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.data.aws_s3_bucket_server_side_encryption_configuration.lake",
+      "module_address": "module.data",
+      "mode": "managed",
+      "type": "aws_s3_bucket_server_side_encryption_configuration",
+      "name": "lake",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bucket": "acme-lake-123456789012",
+          "rule": [
+            {
+              "apply_server_side_encryption_by_default": [
+                {
+                  "sse_algorithm": "aws:kms",
+                  "kms_master_key_id": null
+                }
+              ],
+              "bucket_key_enabled": true
+            }
+          ],
+          "expected_bucket_owner": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.data.aws_s3_bucket_logging.lake",
+      "module_address": "module.data",
+      "mode": "managed",
+      "type": "aws_s3_bucket_logging",
+      "name": "lake",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bucket": "acme-lake-123456789012",
+          "target_bucket": "acme-access-logs-123456789012",
+          "target_prefix": "lake/"
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    }
+  ],
+  "output_changes": {},
+  "prior_state": {
+    "format_version": "1.0",
+    "terraform_version": "1.9.8",
+    "values": {
+      "root_module": {
+        "resources": [],
+        "child_modules": []
+      }
+    }
+  },
+  "applyable": true,
+  "complete": true,
+  "errored": false,
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "expressions": {
+          "region": {
+            "references": [
+              "var.region"
+            ]
+          }
+        }
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_s3_bucket.exports",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "exports",
+          "provider_config_key": "aws",
+          "expressions": {
+            "bucket": {
+              "constant_value": "acme-exports-123456789012"
+            },
+            "force_destroy": {
+              "constant_value": false
+            },
+            "tags": {
+              "constant_value": {
+                "team": "platform"
+              }
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_s3_bucket_server_side_encryption_configuration.exports",
+          "mode": "managed",
+          "type": "aws_s3_bucket_server_side_encryption_configuration",
+          "name": "exports",
+          "provider_config_key": "aws",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.exports.id",
+                "aws_s3_bucket.exports"
+              ]
+            },
+            "rule": {
+              "constant_value": [
+                {
+                  "apply_server_side_encryption_by_default": [
+                    {
+                      "sse_algorithm": "aws:kms",
+                      "kms_master_key_id": null
+                    }
+                  ],
+                  "bucket_key_enabled": true
+                }
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_s3_bucket_logging.exports",
+          "mode": "managed",
+          "type": "aws_s3_bucket_logging",
+          "name": "exports",
+          "provider_config_key": "aws",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.exports.id",
+                "aws_s3_bucket.exports"
+              ]
+            },
+            "target_bucket": {
+              "constant_value": "acme-access-logs-123456789012"
+            },
+            "target_prefix": {
+              "constant_value": "exports/"
+            }
+          },
+          "schema_version": 0
+        }
+      ],
+      "module_calls": {
+        "data": {
+          "source": "./modules/data",
+          "module": {
+            "resources": [
+              {
+                "address": "aws_s3_bucket.lake",
+                "mode": "managed",
+                "type": "aws_s3_bucket",
+                "name": "lake",
+                "provider_config_key": "aws",
+                "expressions": {
+                  "bucket": {
+                    "constant_value": "acme-lake-123456789012"
+                  },
+                  "force_destroy": {
+                    "constant_value": false
+                  },
+                  "tags": {
+                    "constant_value": {
+                      "team": "platform"
+                    }
+                  }
+                },
+                "schema_version": 0
+              },
+              {
+                "address": "aws_s3_bucket_server_side_encryption_configuration.lake",
+                "mode": "managed",
+                "type": "aws_s3_bucket_server_side_encryption_configuration",
+                "name": "lake",
+                "provider_config_key": "aws",
+                "expressions": {
+                  "bucket": {
+                    "references": [
+                      "var.bucket_name"
+                    ]
+                  },
+                  "rule": {
+                    "constant_value": [
+                      {
+                        "apply_server_side_encryption_by_default": [
+                          {
+                            "sse_algorithm": "aws:kms",
+                            "kms_master_key_id": null
+                          }
+                        ],
+                        "bucket_key_enabled": true
+                      }
+                    ]
+                  }
+                },
+                "schema_version": 0
+              },
+              {
+                "address": "aws_s3_bucket_logging.lake",
+                "mode": "managed",
+                "type": "aws_s3_bucket_logging",
+                "name": "lake",
+                "provider_config_key": "aws",
+                "expressions": {
+                  "bucket": {
+                    "references": [
+                      "var.bucket_name"
+                    ]
+                  },
+                  "target_bucket": {
+                    "constant_value": "acme-access-logs-123456789012"
+                  },
+                  "target_prefix": {
+                    "constant_value": "lake/"
+                  }
+                },
+                "schema_version": 0
+              }
+            ],
+            "module_calls": {}
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "format_version": "1.0",
+  "terraform_version": "1.9.8",
+  "variables": {
+    "region": {
+      "value": "us-east-1"
+    }
+  },
+  "planned_values": {
+    "root_module": {}
+  },
+  "resource_changes": [
+    {
+      "address": "aws_ebs_volume.data",
+      "mode": "managed",
+      "type": "aws_ebs_volume",
+      "name": "data",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "availability_zone": "us-east-1a",
+          "size": 100,
+          "type": "gp3",
+          "encrypted": false
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "kms_key_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_instance.app",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "app",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "ami": "ami-0123456789abcdef0",
+          "instance_type": "t3.micro",
+          "root_block_device": [
+            {
+              "encrypted": false,
+              "volume_size": 30,
+              "volume_type": "gp3"
+            }
+          ],
+          "ebs_block_device": []
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_instance.worker",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "worker",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "ami": "ami-0123456789abcdef0",
+          "instance_type": "t3.micro",
+          "root_block_device": [
+            {
+              "encrypted": true,
+              "volume_size": 30
+            }
+          ],
+          "ebs_block_device": [
+            {
+              "device_name": "/dev/sdf",
+              "encrypted": false,
+              "volume_size": 50
+            }
+          ]
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    }
+  ],
+  "output_changes": {},
+  "prior_state": {
+    "format_version": "1.0",
+    "terraform_version": "1.9.8",
+    "values": {
+      "root_module": {
+        "resources": [],
+        "child_modules": []
+      }
+    }
+  },
+  "applyable": true,
+  "complete": true,
+  "errored": false,
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "expressions": {
+          "region": {
+            "references": [
+              "var.region"
+            ]
+          }
+        }
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_ebs_volume.data",
+          "mode": "managed",
+          "type": "aws_ebs_volume",
+          "name": "data",
+          "provider_config_key": "aws",
+          "expressions": {
+            "availability_zone": {
+              "constant_value": "us-east-1a"
+            },
+            "encrypted": {
+              "constant_value": false
+            },
+            "size": {
+              "constant_value": 100
+            },
+            "type": {
+              "constant_value": "gp3"
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_instance.app",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "app",
+          "provider_config_key": "aws",
+          "expressions": {
+            "ami": {
+              "constant_value": "ami-0123456789abcdef0"
+            },
+            "ebs_block_device": {
+              "constant_value": []
+            },
+            "instance_type": {
+              "constant_value": "t3.micro"
+            },
+            "root_block_device": {
+              "constant_value": [
+                {
+                  "encrypted": false,
+                  "volume_size": 30,
+                  "volume_type": "gp3"
+                }
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_instance.worker",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "worker",
+          "provider_config_key": "aws",
+          "expressions": {
+            "ami": {
+              "constant_value": "ami-0123456789abcdef0"
+            },
+            "ebs_block_device": {
+              "constant_value": [
+                {
+                  "device_name": "/dev/sdf",
+                  "encrypted": false,
+                  "volume_size": 50
+                }
+              ]
+            },
+            "instance_type": {
+              "constant_value": "t3.micro"
+            },
+            "root_block_device": {
+              "constant_value": [
+                {
+                  "encrypted": true,
+                  "volume_size": 30
+                }
+              ]
+            }
+          },
+          "schema_version": 0
+        }
+      ],
+      "module_calls": {}
+    }
+  }
+}

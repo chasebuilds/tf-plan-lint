@@ -1,0 +1,246 @@
+{
+  "format_version": "1.0",
+  "terraform_version": "1.9.8",
+  "variables": {
+    "region": {
+      "value": "us-east-1"
+    }
+  },
+  "planned_values": {
+    "root_module": {}
+  },
+  "resource_changes": [
+    {
+      "address": "aws_security_group.wide",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "wide",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "wide",
+          "description": "wide security group",
+          "vpc_id": "vpc-0a1b2c3d4e5f60718",
+          "ingress": [
+            {
+              "from_port": 0,
+              "to_port": 0,
+              "protocol": "-1",
+              "cidr_blocks": [
+                "0.0.0.0/0"
+              ],
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "security_groups": [],
+              "self": false,
+              "description": ""
+            }
+          ],
+          "egress": [],
+          "revoke_rules_on_delete": false
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_security_group_rule.all_tcp",
+      "mode": "managed",
+      "type": "aws_security_group_rule",
+      "name": "all_tcp",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "type": "ingress",
+          "from_port": 0,
+          "to_port": 65535,
+          "protocol": "tcp",
+          "cidr_blocks": [],
+          "ipv6_cidr_blocks": [
+            "::/0"
+          ],
+          "security_group_id": null,
+          "description": null
+        },
+        "after_unknown": {
+          "id": true,
+          "security_group_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_vpc_security_group_ingress_rule.any",
+      "mode": "managed",
+      "type": "aws_vpc_security_group_ingress_rule",
+      "name": "any",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "ip_protocol": "-1",
+          "from_port": null,
+          "to_port": null,
+          "cidr_ipv4": "0.0.0.0/0",
+          "cidr_ipv6": null,
+          "security_group_id": null
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "security_group_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    }
+  ],
+  "output_changes": {},
+  "prior_state": {
+    "format_version": "1.0",
+    "terraform_version": "1.9.8",
+    "values": {
+      "root_module": {
+        "resources": [],
+        "child_modules": []
+      }
+    }
+  },
+  "applyable": true,
+  "complete": true,
+  "errored": false,
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "expressions": {
+          "region": {
+            "references": [
+              "var.region"
+            ]
+          }
+        }
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_security_group.wide",
+          "mode": "managed",
+          "type": "aws_security_group",
+          "name": "wide",
+          "provider_config_key": "aws",
+          "expressions": {
+            "description": {
+              "constant_value": "wide security group"
+            },
+            "egress": {
+              "constant_value": []
+            },
+            "ingress": {
+              "constant_value": [
+                {
+                  "from_port": 0,
+                  "to_port": 0,
+                  "protocol": "-1",
+                  "cidr_blocks": [
+                    "0.0.0.0/0"
+                  ],
+                  "ipv6_cidr_blocks": [],
+                  "prefix_list_ids": [],
+                  "security_groups": [],
+                  "self": false,
+                  "description": ""
+                }
+              ]
+            },
+            "name": {
+              "constant_value": "wide"
+            },
+            "revoke_rules_on_delete": {
+              "constant_value": false
+            },
+            "vpc_id": {
+              "constant_value": "vpc-0a1b2c3d4e5f60718"
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_security_group_rule.all_tcp",
+          "mode": "managed",
+          "type": "aws_security_group_rule",
+          "name": "all_tcp",
+          "provider_config_key": "aws",
+          "expressions": {
+            "cidr_blocks": {
+              "constant_value": []
+            },
+            "from_port": {
+              "constant_value": 0
+            },
+            "ipv6_cidr_blocks": {
+              "constant_value": [
+                "::/0"
+              ]
+            },
+            "protocol": {
+              "constant_value": "tcp"
+            },
+            "security_group_id": {
+              "references": [
+                "aws_security_group.app.id"
+              ]
+            },
+            "to_port": {
+              "constant_value": 65535
+            },
+            "type": {
+              "constant_value": "ingress"
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_vpc_security_group_ingress_rule.any",
+          "mode": "managed",
+          "type": "aws_vpc_security_group_ingress_rule",
+          "name": "any",
+          "provider_config_key": "aws",
+          "expressions": {
+            "cidr_ipv4": {
+              "constant_value": "0.0.0.0/0"
+            },
+            "ip_protocol": {
+              "constant_value": "-1"
+            },
+            "security_group_id": {
+              "references": [
+                "aws_security_group.app.id"
+              ]
+            }
+          },
+          "schema_version": 0
+        }
+      ],
+      "module_calls": {}
+    }
+  }
+}

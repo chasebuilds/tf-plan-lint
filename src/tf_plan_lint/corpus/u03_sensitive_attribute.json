@@ -1,0 +1,140 @@
+{
+  "format_version": "1.0",
+  "terraform_version": "1.9.8",
+  "variables": {
+    "region": {
+      "value": "us-east-1"
+    }
+  },
+  "planned_values": {
+    "root_module": {}
+  },
+  "resource_changes": [
+    {
+      "address": "aws_db_instance.secretive",
+      "mode": "managed",
+      "type": "aws_db_instance",
+      "name": "secretive",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "identifier": "secretive",
+          "engine": "postgres",
+          "engine_version": "16.3",
+          "instance_class": "db.t4g.micro",
+          "allocated_storage": 20,
+          "storage_encrypted": true,
+          "publicly_accessible": false,
+          "deletion_protection": true,
+          "username": "app_admin",
+          "password": "placeholder-not-a-secret",
+          "backup_retention_period": 7,
+          "skip_final_snapshot": false
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "endpoint": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "password": true,
+          "publicly_accessible": true
+        }
+      }
+    }
+  ],
+  "output_changes": {},
+  "prior_state": {
+    "format_version": "1.0",
+    "terraform_version": "1.9.8",
+    "values": {
+      "root_module": {
+        "resources": [],
+        "child_modules": []
+      }
+    }
+  },
+  "applyable": true,
+  "complete": true,
+  "errored": false,
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "expressions": {
+          "region": {
+            "references": [
+              "var.region"
+            ]
+          }
+        }
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_db_instance.secretive",
+          "mode": "managed",
+          "type": "aws_db_instance",
+          "name": "secretive",
+          "provider_config_key": "aws",
+          "expressions": {
+            "allocated_storage": {
+              "constant_value": 20
+            },
+            "backup_retention_period": {
+              "constant_value": 7
+            },
+            "deletion_protection": {
+              "constant_value": true
+            },
+            "endpoint": {
+              "references": [
+                "var.endpoint"
+              ]
+            },
+            "engine": {
+              "constant_value": "postgres"
+            },
+            "engine_version": {
+              "constant_value": "16.3"
+            },
+            "identifier": {
+              "constant_value": "secretive"
+            },
+            "instance_class": {
+              "constant_value": "db.t4g.micro"
+            },
+            "password": {
+              "references": [
+                "var.password"
+              ]
+            },
+            "publicly_accessible": {
+              "references": [
+                "var.publicly_accessible"
+              ]
+            },
+            "skip_final_snapshot": {
+              "constant_value": false
+            },
+            "storage_encrypted": {
+              "constant_value": true
+            },
+            "username": {
+              "constant_value": "app_admin"
+            }
+          },
+          "schema_version": 0
+        }
+      ],
+      "module_calls": {}
+    }
+  }
+}

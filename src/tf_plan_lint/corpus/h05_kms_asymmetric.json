@@ -1,0 +1,172 @@
+{
+  "format_version": "1.0",
+  "terraform_version": "1.9.8",
+  "variables": {
+    "region": {
+      "value": "us-east-1"
+    }
+  },
+  "planned_values": {
+    "root_module": {}
+  },
+  "resource_changes": [
+    {
+      "address": "aws_kms_key.signing",
+      "mode": "managed",
+      "type": "aws_kms_key",
+      "name": "signing",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "description": "test key",
+          "enable_key_rotation": false,
+          "customer_master_key_spec": "RSA_2048",
+          "key_usage": "SIGN_VERIFY",
+          "deletion_window_in_days": 30,
+          "is_enabled": true
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "key_id": true,
+          "policy": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_kms_key.data",
+      "mode": "managed",
+      "type": "aws_kms_key",
+      "name": "data",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "description": "test key",
+          "enable_key_rotation": true,
+          "customer_master_key_spec": "SYMMETRIC_DEFAULT",
+          "key_usage": "ENCRYPT_DECRYPT",
+          "deletion_window_in_days": 30,
+          "is_enabled": true
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "key_id": true,
+          "policy": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    }
+  ],
+  "output_changes": {},
+  "prior_state": {
+    "format_version": "1.0",
+    "terraform_version": "1.9.8",
+    "values": {
+      "root_module": {
+        "resources": [],
+        "child_modules": []
+      }
+    }
+  },
+  "applyable": true,
+  "complete": true,
+  "errored": false,
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "expressions": {
+          "region": {
+            "references": [
+              "var.region"
+            ]
+          }
+        }
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_kms_key.signing",
+          "mode": "managed",
+          "type": "aws_kms_key",
+          "name": "signing",
+          "provider_config_key": "aws",
+          "expressions": {
+            "customer_master_key_spec": {
+              "constant_value": "RSA_2048"
+            },
+            "deletion_window_in_days": {
+              "constant_value": 30
+            },
+            "description": {
+              "constant_value": "test key"
+            },
+            "enable_key_rotation": {
+              "constant_value": false
+            },
+            "is_enabled": {
+              "constant_value": true
+            },
+            "key_id": {
+              "references": [
+                "var.key_id"
+              ]
+            },
+            "key_usage": {
+              "constant_value": "SIGN_VERIFY"
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_kms_key.data",
+          "mode": "managed",
+          "type": "aws_kms_key",
+          "name": "data",
+          "provider_config_key": "aws",
+          "expressions": {
+            "customer_master_key_spec": {
+              "constant_value": "SYMMETRIC_DEFAULT"
+            },
+            "deletion_window_in_days": {
+              "constant_value": 30
+            },
+            "description": {
+              "constant_value": "test key"
+            },
+            "enable_key_rotation": {
+              "constant_value": true
+            },
+            "is_enabled": {
+              "constant_value": true
+            },
+            "key_id": {
+              "references": [
+                "var.key_id"
+              ]
+            },
+            "key_usage": {
+              "constant_value": "ENCRYPT_DECRYPT"
+            }
+          },
+          "schema_version": 0
+        }
+      ],
+      "module_calls": {}
+    }
+  }
+}
