@@ -216,6 +216,7 @@ CI runs ruff and pytest on Ubuntu and Windows with Python 3.11 and 3.14.
 - [iam-policy-lab](https://github.com/chasebuilds/iam-policy-lab): offline AWS IAM policy evaluator and auditor
 - [k8s-posture](https://github.com/chasebuilds/k8s-posture): offline Kubernetes manifest security auditor
 - [dockerfile-lint](https://github.com/chasebuilds/dockerfile-lint): offline Dockerfile and .dockerignore security linter
+- [s3-policy-lint](https://github.com/chasebuilds/s3-policy-lint): offline S3 bucket exposure auditor
 
 ## License
 
